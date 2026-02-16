@@ -2,269 +2,282 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8" />
-  <!-- ✅ iOS 노치/주소창 대응 -->
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>사랑하는 냐옹이와 메뉴고르기</title>
+
   <style>
     :root{
-      /* Cat pastel theme */
-      --bgA:#fff6fb;
-      --bgB:#f2fbff;
-      --bgC:#fff9ef;
-
-      --card: rgba(255,255,255,.78);
-      --card2: rgba(255,255,255,.60);
-      --stroke: rgba(17,24,39,.10);
-
-      --text:#1f2937;
-      --muted: rgba(31,41,55,.62);
-
-      --pink:#ff77a8;
-      --pink2:#ffb3cf;
-      --mint:#59d3d3;
-      --mint2:#bff5f5;
-      --lav:#a78bfa;
-      --sun:#ffd66e;
-      --cream:#fff3d6;
-
-      --danger:#ff4d6d;
-
-      --shadow: 0 18px 45px rgba(17,24,39,.10);
-      --shadow2: 0 22px 70px rgba(17,24,39,.14);
-    }
-
-    *{ box-sizing:border-box; }
-    html,body{ height:100%; }
-
-    /* ✅ 모바일 주소창/노치 대응: 가운데 정렬 제거 + 상단 시작 + safe-area 패딩 */
-    body{
-      margin:0;
-      color:var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-
       --safeTop: env(safe-area-inset-top, 0px);
       --safeBottom: env(safe-area-inset-bottom, 0px);
 
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      /* ✅ Cute + Premium (soft pastel + clean glass) */
+      --bgA: #fff7fb;
+      --bgB: #f3fbff;
+      --bgC: #fffaf1;
 
-      min-height: 100svh;
-      padding: calc(18px + var(--safeTop)) 14px calc(92px + var(--safeBottom));
+      --card: rgba(255,255,255,.82);
+      --stroke: rgba(17,24,39,.10);
 
+      --text: #1f2937;
+      --muted: rgba(31,41,55,.62);
+
+      --pink: #ff6fa8;
+      --peach:#ffb48a;
+      --mint: #2dd4bf;
+      --sky:  #60a5fa;
+      --lav:  #a78bfa;
+
+      --shadow: 0 16px 44px rgba(17,24,39,.10);
+      --shadow2: 0 26px 70px rgba(17,24,39,.14);
+    }
+
+    *{ box-sizing:border-box; }
+    html, body { height:100%; }
+
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      color: var(--text);
       background:
-        radial-gradient(900px 650px at 18% 10%, rgba(255,119,168,.22), transparent 58%),
-        radial-gradient(900px 650px at 82% 12%, rgba(89,211,211,.20), transparent 60%),
-        radial-gradient(900px 650px at 50% 95%, rgba(167,139,250,.16), transparent 58%),
+        radial-gradient(900px 700px at 18% 10%, rgba(255,111,168,.20), transparent 60%),
+        radial-gradient(900px 700px at 82% 12%, rgba(45,212,191,.16), transparent 62%),
+        radial-gradient(900px 700px at 50% 92%, rgba(167,139,250,.14), transparent 62%),
         linear-gradient(160deg, var(--bgA), var(--bgB) 55%, var(--bgC));
       overflow-x:hidden;
     }
 
-    /* Paw pattern overlay */
+    /* subtle premium grain */
     body::before{
       content:"";
       position: fixed;
       inset: 0;
       pointer-events:none;
-      opacity: .35;
+      opacity: .16;
       background-image:
-        radial-gradient(circle at 20px 18px, rgba(255,119,168,.18) 0 6px, transparent 7px),
-        radial-gradient(circle at 8px 30px, rgba(255,119,168,.14) 0 3px, transparent 4px),
-        radial-gradient(circle at 22px 32px, rgba(255,119,168,.14) 0 3px, transparent 4px),
-        radial-gradient(circle at 12px 38px, rgba(255,119,168,.14) 0 3px, transparent 4px);
-      background-size: 120px 120px;
-      background-position: 0 0;
+        radial-gradient(circle at 12px 10px, rgba(17,24,39,.10) 0 1px, transparent 2px),
+        radial-gradient(circle at 60px 50px, rgba(17,24,39,.08) 0 1px, transparent 2px),
+        radial-gradient(circle at 38px 78px, rgba(17,24,39,.08) 0 1px, transparent 2px);
+      background-size: 140px 140px;
       mix-blend-mode: multiply;
-      filter: blur(.1px);
       z-index: 0;
     }
 
-    .header{
-      width:min(1100px, 94vw);
-      padding: 18px 18px 16px;
-      border-radius: 20px;
-      background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.72));
-      border: 1px solid var(--stroke);
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(10px);
-      margin-bottom: 14px;
+    .app{
       position: relative;
-      overflow:hidden;
       z-index: 1;
+      width: min(560px, 100%);
+      margin: 0 auto;
+      padding: 0 14px calc(104px + var(--safeBottom));
     }
-    .header::after{
+
+    /* ===== Header: cute + premium, title emphasized ===== */
+    .header{
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+      isolation: isolate;
+
+      padding: calc(14px + var(--safeTop)) 14px 12px;
+      margin: 0 -14px 14px;
+
+      background: rgba(255,255,255,.78);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(17,24,39,.08);
+      box-shadow: 0 14px 30px rgba(17,24,39,.08);
+    }
+
+    .titleWrap{
+      position: relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 6px 0 2px;
+    }
+
+    /* glow ribbon behind title */
+    .titleWrap::before{
       content:"";
       position:absolute;
-      inset:-40% -30%;
+      left:50%;
+      transform: translateX(-50%);
+      width: min(520px, 92vw);
+      height: 44px;
+      border-radius: 999px;
       background:
-        radial-gradient(closest-side at 18% 35%, rgba(255,119,168,.18), transparent 60%),
-        radial-gradient(closest-side at 72% 30%, rgba(89,211,211,.14), transparent 60%),
-        radial-gradient(closest-side at 55% 75%, rgba(167,139,250,.12), transparent 65%);
-      transform: rotate(8deg);
+        radial-gradient(closest-side at 20% 50%, rgba(255,111,168,.22), transparent 70%),
+        radial-gradient(closest-side at 80% 50%, rgba(45,212,191,.18), transparent 70%),
+        linear-gradient(90deg, rgba(255,111,168,.14), rgba(96,165,250,.12), rgba(45,212,191,.14));
+      filter: blur(0px);
+      opacity: .95;
       pointer-events:none;
     }
 
-    .titleRow{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; position:relative; z-index:1; }
-    h1{ margin:0; font-size: clamp(22px, 3.2vw, 40px); letter-spacing:-0.02em; line-height:1.12; }
-    .badge{
-      display:inline-flex; align-items:center; gap:6px;
-      padding: 7px 11px; border-radius:999px;
-      font-size:12px; color: rgba(31,41,55,.82);
-      background: rgba(255,255,255,.65);
-      border: 1px solid rgba(17,24,39,.10);
-      box-shadow: 0 10px 20px rgba(17,24,39,.06);
-    }
-    .sub{ margin: 8px 0 0; color: var(--muted); font-size: 13px; position:relative; z-index:1; }
+    h1{
+      margin:0;
+      position: relative;
+      font-weight: 1100;
+      letter-spacing: -0.04em;
+      line-height: 1.06;
+      font-size: clamp(28px, 6.6vw, 46px);
+      text-align:center;
 
-    .layout{
-      width:min(1100px, 94vw);
-      display:grid;
-      grid-template-columns: 1.05fr .95fr;
-      gap: 14px;
-      z-index: 1;
-    }
-    @media (max-width: 980px){ .layout{ grid-template-columns: 1fr; } }
+      /* ✅ Premium gradient text */
+      background: linear-gradient(90deg, #ff4f9a, #7c8cff, #18c7b0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
 
+      /* extra crisp */
+      text-shadow:
+        0 10px 24px rgba(255,111,168,.18),
+        0 10px 24px rgba(45,212,191,.12);
+    }
+
+    /* small sparkle icon near title */
+    .spark{
+      position:absolute;
+      right: 10px;
+      top: 2px;
+      width: 22px;
+      height: 22px;
+      opacity: .85;
+      filter: drop-shadow(0 10px 14px rgba(255,111,168,.18));
+    }
+
+    /* ===== Card base ===== */
     .card{
-      border-radius: 22px;
-      background: linear-gradient(180deg, var(--card), var(--card2));
+      border-radius: 24px;
+      background: rgba(255,255,255,.80);
       border: 1px solid rgba(17,24,39,.10);
       box-shadow: var(--shadow);
       backdrop-filter: blur(10px);
     }
 
     .wheelCard{
-      padding: 16px;
+      padding: 14px;
       display:grid;
-      gap: 14px;
-      justify-items: center;
+      gap: 12px;
     }
 
     .wheelBox{
       position: relative;
-      width: min(520px, 92vw);
+      width: 100%;
       aspect-ratio: 1/1;
       border-radius: 28px;
-      background: linear-gradient(180deg, rgba(255,255,255,.80), rgba(255,255,255,.55));
+      background:
+        radial-gradient(120% 120% at 30% 20%, rgba(255,255,255,.96), rgba(255,255,255,.70)),
+        linear-gradient(180deg, rgba(255,255,255,.88), rgba(255,255,255,.66));
       border: 1px solid rgba(17,24,39,.10);
-      box-shadow: var(--shadow2), inset 0 1px 0 rgba(255,255,255,.60);
+      box-shadow: var(--shadow2), inset 0 1px 0 rgba(255,255,255,.65);
+      overflow:hidden;
       display:grid;
       place-items:center;
-      overflow:hidden;
     }
 
     canvas#wheel{ width:100%; height:100%; display:block; }
     canvas#confetti{
-      position:absolute; inset:0; width:100%; height:100%;
+      position:absolute; inset:0;
+      width:100%; height:100%;
       pointer-events:none;
     }
 
-    /* Cute cat pointer */
+    /* pointer - cute premium */
     .pointer{
       position:absolute;
-      top: 10px; left:50%;
+      top: 10px;
+      left: 50%;
       transform: translateX(-50%);
-      width: 56px; height: 56px;
+      width: 58px;
+      height: 58px;
       z-index: 5;
-      filter: drop-shadow(0 12px 16px rgba(17,24,39,.18));
+      filter: drop-shadow(0 14px 18px rgba(17,24,39,.20));
       pointer-events:none;
     }
 
+    /* ===== Buttons ===== */
     .controls{
-      display:flex;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
-      flex-wrap: wrap;
-      justify-content:center;
-      align-items:center;
     }
 
     button{
       border:0;
-      border-radius: 16px;
-      padding: 11px 14px;
-      font-weight: 900;
+      border-radius: 18px;
+      padding: 14px 14px;
+      font-weight: 950;
+      font-size: 15px;
       cursor:pointer;
       user-select:none;
       color: rgba(31,41,55,.92);
-      background: rgba(255,255,255,.78);
+      background: rgba(255,255,255,.86);
       border: 1px solid rgba(17,24,39,.10);
       box-shadow: 0 14px 26px rgba(17,24,39,.10), inset 0 1px 0 rgba(255,255,255,.70);
       transition: transform .08s ease, filter .2s ease, opacity .2s ease;
       display:inline-flex;
       align-items:center;
+      justify-content:center;
       gap: 8px;
     }
-    button:hover{ filter: brightness(1.03); }
+    button:hover{ filter: brightness(1.02); }
     button:active{ transform: translateY(1px) scale(0.99); }
     button:disabled{ opacity:.55; cursor:not-allowed; }
 
-    /* Main spin button */
     .spinBtn{
-      padding: 14px 18px;
-      border-radius: 18px;
-      font-size: 15px;
-      letter-spacing: .01em;
+      grid-column: 1 / -1;
+      padding: 16px 16px;
+      font-size: 16px;
       color: white;
-      background: linear-gradient(135deg, var(--pink), var(--mint));
+      background: linear-gradient(135deg, var(--pink), var(--sky));
       border: 1px solid rgba(255,255,255,.55);
       box-shadow:
-        0 18px 36px rgba(255,119,168,.20),
-        0 18px 36px rgba(89,211,211,.16),
-        inset 0 1px 0 rgba(255,255,255,.40);
+        0 18px 40px rgba(255,111,168,.22),
+        0 18px 40px rgba(96,165,250,.16),
+        inset 0 1px 0 rgba(255,255,255,.45);
     }
     .spinBtn .dot{
-      width:10px; height:10px; border-radius:50%;
+      width:10px; height:10px; border-radius:999px;
       background: rgba(255,255,255,.95);
       box-shadow: 0 0 0 3px rgba(255,255,255,.28);
     }
-    .secondaryBtn{ background: rgba(255,255,255,.72); }
-    .dangerBtn{
-      color: white;
-      background: linear-gradient(135deg, #ff5d7a, #ff2d55);
-      border: 1px solid rgba(255,255,255,.55);
-    }
 
+    /* ===== Result ===== */
     .result{
-      width: min(520px, 92vw);
-      padding: 14px 14px;
-      border-radius: 20px;
+      padding: 14px;
+      border-radius: 22px;
       background:
-        radial-gradient(800px 260px at 20% 0%, rgba(255,119,168,.22), transparent 60%),
-        radial-gradient(800px 260px at 80% 0%, rgba(89,211,211,.18), transparent 60%),
-        linear-gradient(180deg, rgba(255,255,255,.86), rgba(255,255,255,.64));
+        radial-gradient(900px 300px at 25% 0%, rgba(255,111,168,.22), transparent 60%),
+        radial-gradient(900px 300px at 75% 0%, rgba(45,212,191,.18), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.74));
       border: 1px solid rgba(17,24,39,.10);
       box-shadow: var(--shadow);
+      display:grid;
+      gap: 8px;
+    }
+    .resultTop{
       display:flex;
       align-items:center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .resultLeft{ display:flex; flex-direction:column; gap:6px; min-width: 230px; }
-    .resultTop{ display:flex; align-items:center; gap:8px; color: rgba(31,41,55,.85); font-weight: 900; font-size: 13px; }
-    .winTag{
-      display:inline-flex; align-items:center; gap:6px;
-      padding: 7px 11px; border-radius:999px;
-      background: rgba(255,255,255,.70);
-      border: 1px solid rgba(17,24,39,.10);
+      gap: 10px;
       font-size: 12px;
+      color: rgba(31,41,55,.70);
+      font-weight: 900;
     }
     .winner{
-      font-size: clamp(18px, 2.2vw, 28px);
+      font-size: 22px;
       font-weight: 1100;
       letter-spacing: -0.02em;
-      line-height: 1.15;
-      text-shadow: 0 10px 25px rgba(255,119,168,.12);
+      line-height: 1.18;
     }
-    .hint{ color: var(--muted); font-size: 12px; }
+    .hint{ font-size: 12px; color: var(--muted); line-height:1.3; }
 
     .result.pop{
       animation: pop .45s ease;
       box-shadow:
         0 26px 80px rgba(17,24,39,.14),
         0 0 0 1px rgba(17,24,39,.08),
-        0 0 35px rgba(255,119,168,.18),
-        0 0 35px rgba(89,211,211,.12);
+        0 0 32px rgba(255,111,168,.18),
+        0 0 32px rgba(45,212,191,.12);
     }
     @keyframes pop{
       0%{ transform: scale(.985); }
@@ -272,8 +285,11 @@
       100%{ transform: scale(1); }
     }
 
-    /* Menu panel */
-    details.panel{ padding: 14px; }
+    /* ===== Menu panel ===== */
+    details.panel{
+      margin-top: 12px;
+      padding: 12px;
+    }
     details.panel > summary{
       list-style:none;
       cursor:pointer;
@@ -282,7 +298,7 @@
       justify-content: space-between;
       gap: 10px;
       user-select:none;
-      font-weight: 1000;
+      font-weight: 1100;
       font-size: 16px;
       margin: 0;
       padding: 2px 2px 10px;
@@ -290,23 +306,16 @@
     }
     details.panel > summary::-webkit-details-marker{ display:none; }
     .chev{
-      width: 30px; height: 30px;
+      width: 34px; height: 34px;
       display:grid; place-items:center;
-      border-radius: 12px;
-      background: rgba(255,255,255,.70);
+      border-radius: 14px;
+      background: rgba(255,255,255,.86);
       border: 1px solid rgba(17,24,39,.10);
       box-shadow: 0 10px 20px rgba(17,24,39,.06);
     }
     details[open] .chev svg{ transform: rotate(180deg); }
 
-    .panelInner{
-      display:grid;
-      gap: 12px;
-      padding-top: 4px;
-    }
-
-    .grid2{ display:grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 980px){ .grid2{ grid-template-columns: 1fr; } }
+    .panelInner{ display:grid; gap: 12px; padding-top: 6px; }
 
     .field{ display:grid; gap: 6px; }
     label{ font-size: 12px; color: var(--muted); }
@@ -314,19 +323,27 @@
       border-radius: 16px;
       padding: 12px 12px;
       border: 1px solid rgba(17,24,39,.10);
-      background: rgba(255,255,255,.78);
+      background: rgba(255,255,255,.88);
       color: rgba(31,41,55,.92);
       outline:none;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.60);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.70);
       font-size: 15px;
     }
-    input[type="text"]:focus, select:focus{
-      border-color: rgba(255,119,168,.40);
-      box-shadow: 0 0 0 4px rgba(255,119,168,.16);
+
+    .panelBtns{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .dangerBtn{
+      color: white;
+      background: linear-gradient(135deg, #ff5d7a, #ff2d55);
+      border: 1px solid rgba(255,255,255,.55);
+      box-shadow: 0 16px 40px rgba(255,45,85,.18), inset 0 1px 0 rgba(255,255,255,.30);
     }
 
     .toggleRow{
-      display:flex; gap: 12px; align-items:center; flex-wrap: wrap;
+      display:flex; gap: 14px; align-items:center; flex-wrap: wrap;
       color: rgba(31,41,55,.86);
       font-size: 13px;
     }
@@ -337,7 +354,7 @@
       display:inline-flex; align-items:center; gap:8px;
       padding: 8px 10px;
       border-radius: 999px;
-      background: rgba(255,255,255,.78);
+      background: rgba(255,255,255,.86);
       border: 1px solid rgba(17,24,39,.10);
       font-size: 13px;
       color: rgba(31,41,55,.92);
@@ -347,70 +364,50 @@
       padding: 7px 10px;
       border-radius: 999px;
       box-shadow:none;
-      background: rgba(255,255,255,.78);
+      background: rgba(255,255,255,.86);
       border: 1px solid rgba(17,24,39,.10);
       font-size: 12px;
     }
-    .chip button:hover{ filter: brightness(1.03); }
-    .warn{ color: rgba(255,77,109,.95); font-size: 12px; margin-top: 6px; display:none; }
+    .warn{
+      display:none;
+      color: rgba(255,77,109,.95);
+      font-size: 12px;
+      margin-top: 6px;
+    }
 
-    .icon{ width:18px; height:18px; display:inline-block; }
-
-    /* Mobile bottom bar */
-    .mobileBar{
+    /* ===== Bottom bar ===== */
+    .bottomBar{
       position: fixed;
       left: 0; right: 0; bottom: 0;
-      padding: 12px 14px calc(14px + env(safe-area-inset-bottom, 0px));
-      background: linear-gradient(180deg, rgba(255,255,255,.30), rgba(255,255,255,.78));
-      backdrop-filter: blur(10px);
+      padding: 12px 14px calc(14px + var(--safeBottom));
+      background: rgba(255,255,255,.78);
+      backdrop-filter: blur(16px);
       border-top: 1px solid rgba(17,24,39,.08);
-      display:none;
-      z-index: 50;
       box-shadow: 0 -14px 40px rgba(17,24,39,.08);
+      z-index: 9000;
     }
-    .mobileBarInner{
-      width: min(1100px, 94vw);
+    .bottomBarInner{
+      width: min(560px, 100%);
       margin: 0 auto;
-      display: flex;
+      display:flex;
       gap: 10px;
-      align-items: center;
-      justify-content: space-between;
+      align-items:center;
     }
-    .mobileSpin{
+    .miniBtn{
+      width: 56px;
+      min-width: 56px;
+      padding: 14px 0;
+      border-radius: 18px;
+      font-size: 16px;
+    }
+    .bottomSpin{
       flex: 1;
-      justify-content: center;
-      padding: 16px 18px;
+      padding: 16px 16px;
       border-radius: 20px;
       font-size: 16px;
     }
-    .miniBtn{
-      padding: 14px 14px;
-      border-radius: 18px;
-      min-width: 52px;
-      justify-content: center;
-    }
 
-    @media (max-width: 820px){
-      .mobileBar{ display:block; }
-      /* ✅ 하단바 공간 + safeBottom 반영 already in body */
-      .wheelCard{ padding-bottom: 6px; }
-      .controls{ gap: 8px; }
-      button{ padding: 12px 14px; }
-      details.panel{ padding: 12px; }
-      details.panel:not([open]) .panelInner{ display:none; }
-
-      /* ✅ 모바일에서 헤더를 조금 더 컴팩트하게 */
-      .header{
-        padding: 16px 14px 14px;
-        border-radius: 18px;
-      }
-      h1{
-        font-size: 22px;
-        line-height: 1.12;
-      }
-    }
-
-    /* ---- Modal overlay ---- */
+    /* ===== Modal ===== */
     .modalOverlay{
       position: fixed;
       inset: 0;
@@ -419,13 +416,12 @@
       display: none;
       align-items: flex-start;
       justify-content: center;
-      padding: calc(16px + env(safe-area-inset-top, 0px)) 14px 16px;
-      z-index: 80;
+      padding: calc(16px + var(--safeTop)) 14px 16px;
+      z-index: 10000;
       overflow:auto;
     }
     .modalOverlay.show{ display:flex; }
 
-    /* Spotlight + sparkles layer */
     .modalOverlay::before{
       content:"";
       position:absolute;
@@ -433,9 +429,9 @@
       pointer-events:none;
       background:
         radial-gradient(closest-side at 50% 10%, rgba(255,255,255,.65), transparent 62%),
-        radial-gradient(closest-side at 30% 20%, rgba(255,119,168,.25), transparent 60%),
-        radial-gradient(closest-side at 70% 22%, rgba(89,211,211,.20), transparent 62%),
-        radial-gradient(closest-side at 50% 85%, rgba(255,214,110,.20), transparent 70%);
+        radial-gradient(closest-side at 30% 20%, rgba(255,111,168,.25), transparent 60%),
+        radial-gradient(closest-side at 70% 22%, rgba(45,212,191,.20), transparent 62%),
+        radial-gradient(closest-side at 50% 85%, rgba(255,180,138,.18), transparent 70%);
       filter: blur(1px);
       animation: spotMove 3.2s ease-in-out infinite;
       opacity: .95;
@@ -446,12 +442,7 @@
       100%{ transform: translateY(-8px) rotate(-1deg); }
     }
 
-    .sparkles{
-      position:absolute;
-      inset:0;
-      pointer-events:none;
-      overflow:hidden;
-    }
+    .sparkles{ position:absolute; inset:0; pointer-events:none; overflow:hidden; }
     .sparkles::before,
     .sparkles::after{
       content:"";
@@ -466,7 +457,6 @@
         radial-gradient(circle at 55% 80%, rgba(255,255,255,.75) 0 1.5px, transparent 2.5px),
         radial-gradient(circle at 78% 75%, rgba(255,255,255,.90) 0 2px, transparent 3px);
       opacity: .55;
-      filter: blur(.2px);
       animation: sparkleDrift 2.6s linear infinite;
     }
     .sparkles::after{
@@ -480,40 +470,25 @@
     }
 
     .modal{
-      width: min(740px, 96vw);
+      width: min(560px, 100%);
       margin-top: 18px;
       border-radius: 24px;
       border: 1px solid rgba(255,255,255,.60);
       background:
-        radial-gradient(900px 320px at 20% 0%, rgba(255,119,168,.28), transparent 62%),
-        radial-gradient(900px 320px at 80% 0%, rgba(89,211,211,.22), transparent 62%),
+        radial-gradient(900px 320px at 20% 0%, rgba(255,111,168,.26), transparent 62%),
+        radial-gradient(900px 320px at 80% 0%, rgba(45,212,191,.20), transparent 62%),
         linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.72));
       box-shadow: 0 30px 90px rgba(17,24,39,.30);
       overflow:hidden;
-      animation: modalIn .22s ease-out;
       position: relative;
       z-index: 1;
+      animation: modalIn .22s ease-out;
+      backdrop-filter: blur(16px);
     }
     @keyframes modalIn{
       from{ transform: translateY(-8px) scale(.99); opacity: .0; }
       to{ transform: translateY(0) scale(1); opacity: 1; }
     }
-
-    /* cute cat ears on modal */
-    .modal::before, .modal::after{
-      content:"";
-      position:absolute;
-      top:-18px;
-      width: 48px;
-      height: 38px;
-      background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(255,255,255,.72));
-      border: 1px solid rgba(17,24,39,.10);
-      border-bottom: none;
-      border-radius: 16px 16px 6px 6px;
-      box-shadow: 0 16px 30px rgba(17,24,39,.10);
-    }
-    .modal::before{ left: 22px; transform: rotate(-14deg); }
-    .modal::after{ right: 22px; transform: rotate(14deg); }
 
     .modalTop{
       display:flex;
@@ -522,123 +497,66 @@
       gap: 10px;
       padding: 14px 16px 12px;
       border-bottom: 1px solid rgba(17,24,39,.08);
-    }
-    .modalTitle{
-      display:flex;
-      align-items:center;
-      gap: 10px;
       font-weight: 1100;
-      letter-spacing: -0.02em;
-      color: rgba(31,41,55,.92);
     }
     .modalClose{
-      color: rgba(31,41,55,.88);
-      background: rgba(255,255,255,.78);
-      border: 1px solid rgba(17,24,39,.10);
-      box-shadow: none;
       padding: 10px 12px;
       border-radius: 16px;
+      box-shadow:none;
+      background: rgba(255,255,255,.82);
     }
-
     .modalBody{
       padding: 16px 16px 18px;
       display:grid;
       gap: 12px;
       text-align:center;
-      position: relative;
     }
-
-    .catSticker{
-      width: 90px;
-      height: 90px;
-      margin: 0 auto 2px;
-      border-radius: 26px;
-      background:
-        radial-gradient(circle at 30% 25%, rgba(255,255,255,.95), rgba(255,255,255,.65)),
-        linear-gradient(135deg, rgba(255,119,168,.18), rgba(89,211,211,.14));
-      border: 1px solid rgba(17,24,39,.10);
-      box-shadow: 0 18px 45px rgba(17,24,39,.12);
-      display:grid;
-      place-items:center;
-    }
-
     .modalBig{
-      font-size: clamp(26px, 4vw, 46px);
+      font-size: clamp(30px, 6.2vw, 46px);
       font-weight: 1200;
       letter-spacing: -0.03em;
-      color: rgba(31,41,55,.95);
-      text-shadow: 0 18px 50px rgba(255,119,168,.16);
-      padding: 2px 6px;
-    }
-
-    .winnerPill{
-      display:inline-flex;
-      align-items:center;
-      gap: 8px;
-      margin: 0 auto;
-      padding: 10px 14px;
-      border-radius: 999px;
-      background: rgba(255,255,255,.80);
-      border: 1px solid rgba(17,24,39,.10);
-      box-shadow: 0 16px 40px rgba(17,24,39,.10);
-    }
-
-    .modalSub{
-      color: rgba(31,41,55,.62);
-      font-size: 13px;
+      text-shadow: 0 18px 50px rgba(255,111,168,.14);
     }
     .modalActions{
-      display:flex;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 2px;
     }
 
     button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible{
-      outline: 3px solid rgba(255,119,168,.35);
+      outline: 3px solid rgba(255,111,168,.30);
       outline-offset: 2px;
     }
   </style>
 </head>
 
 <body>
-  <div class="header">
-    <div class="titleRow">
-      <h1>사랑하는 냐옹이와 메뉴고르기</h1>
-      <span class="badge" title="냐옹이가 골라줘요!">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M6 11.2V6.6c0-.9 1.1-1.3 1.7-.7l2.2 2.2c.4.4 1 .4 1.4 0l.7-.7c.4-.4 1-.4 1.4 0l.7.7c.4.4 1 .4 1.4 0l2.2-2.2c.6-.6 1.7-.2 1.7.7v4.6" stroke="rgba(31,41,55,.78)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M12 20c-4.4 0-8-2.7-8-6.6S7.6 7 12 7s8 2.5 8 6.4S16.4 20 12 20Z" fill="rgba(255,119,168,.18)" stroke="rgba(31,41,55,.18)" stroke-width="1.5"/>
-          <path d="M9.5 13.2h0M14.5 13.2h0" stroke="rgba(31,41,55,.70)" stroke-width="2" stroke-linecap="round"/>
-          <path d="M12 15.2c.8 0 1.6.6 2.3.9M12 15.2c-.8 0-1.6.6-2.3.9" stroke="rgba(31,41,55,.55)" stroke-width="1.8" stroke-linecap="round"/>
+  <div class="app">
+    <header class="header">
+      <div class="titleWrap">
+        <h1>사랑하는 냐옹이와 메뉴고르기</h1>
+        <svg class="spark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2l1.2 4.2L17 8l-3.8 1.8L12 14l-1.2-4.2L7 8l3.8-1.8L12 2Z" fill="rgba(255,111,168,.9)"/>
+          <path d="M19 12l.9 3.2L23 17l-3.1 1.5L19 22l-.9-3.5L15 17l3.1-1.8L19 12Z" fill="rgba(45,212,191,.75)"/>
         </svg>
-        냐옹이 룰렛
-      </span>
-    </div>
-    <p class="sub">메뉴를 추가/삭제하고 “메뉴 추첨”을 누르면, 냐옹이가 같은 확률로 골라줘요 🐾</p>
-  </div>
+      </div>
+    </header>
 
-  <div class="layout">
-    <!-- LEFT -->
-    <div class="card wheelCard">
+    <section class="card wheelCard">
       <div class="wheelBox">
         <svg class="pointer" viewBox="0 0 80 80" aria-hidden="true">
           <defs>
             <linearGradient id="catP" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#ff77a8"/>
-              <stop offset="1" stop-color="#59d3d3"/>
+              <stop offset="0" stop-color="#ff6fa8"/>
+              <stop offset="1" stop-color="#60a5fa"/>
             </linearGradient>
           </defs>
-          <path d="M40 6l12 22H28L40 6Z" fill="url(#catP)" stroke="rgba(31,41,55,.12)" stroke-width="2" />
+          <path d="M40 6l12 22H28L40 6Z" fill="url(#catP)" stroke="rgba(17,24,39,.10)" stroke-width="2" />
           <path d="M22 30c0-6 4-12 9-14l5 6c2 2 3 2 5 0l5-6c5 2 9 8 9 14v8c0 12-10 20-20 20S22 50 22 38v-8Z"
-                fill="rgba(255,255,255,.92)" stroke="rgba(31,41,55,.14)" stroke-width="2" />
-          <path d="M31 18l-5-6c-2 2-3 4-4 7l9-1Z" fill="rgba(255,119,168,.25)"/>
-          <path d="M49 18l5-6c2 2 3 4 4 7l-9-1Z" fill="rgba(255,119,168,.25)"/>
+                fill="rgba(255,255,255,.86)" stroke="rgba(17,24,39,.12)" stroke-width="2" />
           <circle cx="33" cy="38" r="2.6" fill="rgba(31,41,55,.72)"/>
           <circle cx="47" cy="38" r="2.6" fill="rgba(31,41,55,.72)"/>
-          <path d="M40 42l-3 2.2c1.8 1.4 4.2 1.4 6 0L40 42Z" fill="rgba(255,119,168,.65)"/>
-          <path d="M28 44h-8M28 48h-7M52 44h8M52 48h7" stroke="rgba(31,41,55,.35)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M40 42l-3 2.2c1.8 1.4 4.2 1.4 6 0L40 42Z" fill="rgba(255,111,168,.65)"/>
         </svg>
 
         <canvas id="wheel" width="700" height="700" aria-label="메뉴 회전판"></canvas>
@@ -647,65 +565,47 @@
 
       <div class="controls">
         <button id="spinBtn" class="spinBtn">
-          <span class="dot" aria-hidden="true"></span>
-          🐾 메뉴 추첨
+          <span class="dot" aria-hidden="true"></span> 🐾 메뉴 추첨
         </button>
-
-        <button id="shuffleBtn" class="secondaryBtn" title="조각 순서만 섞기">🔀 메뉴 섞기</button>
-        <button id="resetBtn" class="secondaryBtn" title="기본 메뉴로 복구">↩ 초기화</button>
+        <button id="shuffleBtn">🔀 메뉴 섞기</button>
+        <button id="resetBtn">↩ 초기화</button>
       </div>
 
       <div class="result" id="resultBox" role="status" aria-live="polite">
-        <div class="resultLeft">
-          <div class="resultTop">
-            <span class="winTag">✨ 결과</span>
-            <span id="probHint" class="hint">* 당첨 확률은 모두 동일</span>
-          </div>
-          <div class="winner" id="winnerText">아직 추첨 전</div>
+        <div class="resultTop">
+          <span>✨ 결과</span>
+          <span id="probHint">동일 확률</span>
         </div>
-        <div class="hint" style="max-width:260px; text-align:right;">
-          냐옹이: “오늘은 이거 먹자옹!” 🐱
-        </div>
+        <div class="winner" id="winnerText">아직 추첨 전</div>
+        <div class="hint">냥! 버튼을 누르면 바로 골라줘요 🐱</div>
       </div>
-    </div>
+    </section>
 
-    <!-- RIGHT -->
     <details class="card panel" id="menuPanel">
       <summary>
         메뉴 관리
         <span class="chev" aria-hidden="true">
-          <svg class="icon" viewBox="0 0 24 24" fill="none">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
             <path d="M6 9l6 6 6-6" stroke="rgba(31,41,55,.7)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </span>
       </summary>
 
       <div class="panelInner">
-        <div class="grid2">
-          <div class="field">
-            <label for="newMenu">추가할 메뉴 이름</label>
-            <input id="newMenu" type="text" placeholder="예: 김치찌개" />
-          </div>
-          <div class="field">
-            <label>&nbsp;</label>
-            <div class="controls" style="justify-content:flex-start;">
-              <button id="addBtn">➕ 메뉴 추가</button>
-            </div>
-          </div>
+        <div class="field">
+          <label for="newMenu">추가할 메뉴 이름</label>
+          <input id="newMenu" type="text" placeholder="예: 김치찌개" />
         </div>
 
-        <div class="grid2">
-          <div class="field">
-            <label for="selectMenu">삭제할 메뉴 선택</label>
-            <select id="selectMenu"></select>
-            <div class="warn" id="minWarn">메뉴는 최소 2개 이상 있어야 해요.</div>
-          </div>
-          <div class="field">
-            <label>&nbsp;</label>
-            <div class="controls" style="justify-content:flex-start;">
-              <button id="removeSelectedBtn" class="dangerBtn">🗑 선택 메뉴 삭제</button>
-            </div>
-          </div>
+        <div class="panelBtns">
+          <button id="addBtn">➕ 추가</button>
+          <button id="removeSelectedBtn" class="dangerBtn">🗑 삭제</button>
+        </div>
+
+        <div class="field">
+          <label for="selectMenu">삭제할 메뉴 선택</label>
+          <select id="selectMenu"></select>
+          <div class="warn" id="minWarn">메뉴는 최소 2개 이상 있어야 해요.</div>
         </div>
 
         <div class="field">
@@ -713,8 +613,8 @@
           <div class="toggleRow">
             <label><input type="checkbox" id="soundToggle" checked /> 효과음</label>
             <label><input type="checkbox" id="confettiToggle" checked /> 컨페티</label>
-            <span class="hint">* 브라우저 정책상 처음엔 버튼 클릭 후에만 소리가 재생돼요.</span>
           </div>
+          <div class="hint">* 처음엔 버튼 클릭 후에만 소리가 재생돼요.</div>
         </div>
 
         <div class="field">
@@ -725,58 +625,30 @@
     </details>
   </div>
 
-  <!-- Mobile bottom bar -->
-  <div class="mobileBar" aria-hidden="false">
-    <div class="mobileBarInner">
-      <button id="mobileShuffleBtn" class="miniBtn secondaryBtn" title="메뉴 섞기">🔀</button>
-      <button id="mobileSpinBtn" class="spinBtn mobileSpin">
-        <span class="dot" aria-hidden="true"></span> 🐾 메뉴 추첨
+  <div class="bottomBar">
+    <div class="bottomBarInner">
+      <button id="mobileShuffleBtn" class="miniBtn">🔀</button>
+      <button id="mobileSpinBtn" class="spinBtn bottomSpin">
+        <span class="dot"></span> 🐾 메뉴 추첨
       </button>
-      <button id="mobilePanelBtn" class="miniBtn secondaryBtn" title="메뉴 관리">☰</button>
+      <button id="mobilePanelBtn" class="miniBtn">☰</button>
     </div>
   </div>
 
-  <!-- Result Modal -->
   <div class="modalOverlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
     <div class="sparkles" aria-hidden="true"></div>
-
-    <div class="modal" role="document">
+    <div class="modal">
       <div class="modalTop">
-        <div class="modalTitle" id="modalHeading">🎉 냐옹이 당첨!</div>
+        <div id="modalHeading">🎉 냐옹이 당첨!</div>
         <button class="modalClose" id="modalCloseBtn" aria-label="닫기">닫기 ✕</button>
       </div>
 
       <div class="modalBody">
-        <div class="catSticker" aria-hidden="true">
-          <svg width="58" height="58" viewBox="0 0 64 64">
-            <defs>
-              <linearGradient id="catFaceG" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#ffb3cf"/>
-                <stop offset="1" stop-color="#bff5f5"/>
-              </linearGradient>
-            </defs>
-            <path d="M16 26c0-8 5-16 12-18l4 8c1 2 3 2 4 0l4-8c7 2 12 10 12 18v10c0 14-12 24-24 24S16 50 16 36V26Z"
-                  fill="url(#catFaceG)" stroke="rgba(31,41,55,.16)" stroke-width="2"/>
-            <circle cx="25" cy="34" r="3" fill="rgba(31,41,55,.68)"/>
-            <circle cx="39" cy="34" r="3" fill="rgba(31,41,55,.68)"/>
-            <path d="M32 38l-4 3c2.5 2 5.5 2 8 0l-4-3Z" fill="rgba(255,119,168,.75)"/>
-            <path d="M22 42h-9M22 46h-8M42 42h9M42 46h8" stroke="rgba(31,41,55,.35)" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </div>
-
-        <div class="winnerPill">
-          <span style="font-weight:1000;">🍽️</span>
-          <div class="modalBig" id="modalWinner">-</div>
-          <span style="font-weight:1000;">🐟</span>
-        </div>
-
-        <div class="modalSub">스포트라이트 ON ✨ 오늘은 이걸로 결정! (한번 더 돌릴 수도 있어요)</div>
-
+        <div class="modalBig" id="modalWinner">-</div>
+        <div class="hint">스포트라이트 ON ✨ 오늘은 이걸로 결정!</div>
         <div class="modalActions">
-          <button id="modalSpinAgain" class="spinBtn">
-            <span class="dot" aria-hidden="true"></span> 🐾 한번 더!
-          </button>
-          <button id="modalCloseBtn2" class="secondaryBtn">닫기</button>
+          <button id="modalSpinAgain" class="spinBtn"><span class="dot"></span> 한번 더</button>
+          <button id="modalCloseBtn2">닫기</button>
         </div>
       </div>
     </div>
@@ -787,51 +659,29 @@
   // 1) 메뉴 상태 + 로컬 저장
   // ==========================
   const defaultItems = [
-    "한옥집 숯불갈비",
-    "치킨",
-    "탕수육",
-    "족발",
-    "샤브샤브",
-    "닭갈비",
-    "닭도리탕",
+    "한옥집 숯불갈비","치킨","탕수육","족발","샤브샤브","닭갈비","닭도리탕",
   ];
-
-  const STORAGE_KEY = "menuWheelItems.v2";
-  const DEFAULTS_VERSION = 2;
+  const STORAGE_KEY = "menuWheelItems.mobile.premium.v2";
 
   function loadItems() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return { version: DEFAULTS_VERSION, items: [...defaultItems] };
-
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) {
-        return { version: DEFAULTS_VERSION, items: parsed.map(String).map(s => s.trim()).filter(Boolean).slice(0, 50) };
-      }
-
-      const v = Number(parsed?.version ?? 0);
-      const arr = parsed?.items;
-
-      if (v < DEFAULTS_VERSION) return { version: DEFAULTS_VERSION, items: [...defaultItems] };
-      if (!Array.isArray(arr) || arr.length < 2) return { version: DEFAULTS_VERSION, items: [...defaultItems] };
-
-      return { version: DEFAULTS_VERSION, items: arr.map(String).map(s => s.trim()).filter(Boolean).slice(0, 50) };
+      if (!raw) return [...defaultItems];
+      const arr = JSON.parse(raw);
+      if (!Array.isArray(arr) || arr.length < 2) return [...defaultItems];
+      return arr.map(String).map(s => s.trim()).filter(Boolean).slice(0, 50);
     } catch {
-      return { version: DEFAULTS_VERSION, items: [...defaultItems] };
+      return [...defaultItems];
     }
   }
-
-  let { items } = loadItems();
-  function saveItems() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: DEFAULTS_VERSION, items }));
-  }
+  function saveItems(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); }
+  let items = loadItems();
 
   // ==========================
-  // 2) DOM
+  // 2) 캔버스 / 렌더
   // ==========================
   const wheel = document.getElementById("wheel");
   const ctx = wheel.getContext("2d");
-
   const confettiCanvas = document.getElementById("confetti");
   const cctx = confettiCanvas.getContext("2d");
 
@@ -866,79 +716,61 @@
   const modalSpinAgain = document.getElementById("modalSpinAgain");
 
   const W = wheel.width, H = wheel.height;
-  const cx = W / 2, cy = H / 2;
-  const radius = Math.min(W, H) * 0.425;
+  const cx = W/2, cy = H/2;
+  const radius = Math.min(W,H) * 0.425;
   const innerR = radius * 0.78;
 
   let currentRotation = 0;
   let animating = false;
 
-  // ==========================
-  // 3) 휠 그래픽 (cat palette)
-  // ==========================
   function paletteColor(i){
-    const colors = ["#ff77a8","#59d3d3","#a78bfa","#ffd66e","#ffb3cf","#bff5f5","#ffc97a","#c6b7ff"];
+    const colors = ["#ff6fa8","#60a5fa","#2dd4bf","#a78bfa","#ffb48a","#ffd66e","#8dd5ff","#ff9cc2"];
     return colors[i % colors.length];
   }
-  function getSlice() { return (Math.PI * 2) / items.length; }
+  function getSlice(){ return (Math.PI * 2) / items.length; }
 
   function fitText(text, maxWidth, baseSize){
     let size = baseSize;
     ctx.font = `900 ${size}px system-ui, -apple-system, 'Noto Sans KR', sans-serif`;
-    while (ctx.measureText(text).width > maxWidth && size > 14) {
+    while (ctx.measureText(text).width > maxWidth && size > 14){
       size -= 1;
       ctx.font = `900 ${size}px system-ui, -apple-system, 'Noto Sans KR', sans-serif`;
     }
     return size;
   }
 
-  function drawWheel(rotation = 0, opts = { trail: 0, blur: 0, clear: true }){
-    const { trail, blur, clear } = opts;
+  function drawWheel(rotation=0, opts={trail:0, blur:0, clear:true}){
+    const {trail, blur, clear} = opts;
 
-    if (clear) {
-      ctx.clearRect(0,0,W,H);
-    } else {
+    if (clear) ctx.clearRect(0,0,W,H);
+    else {
       ctx.save();
-      ctx.globalCompositeOperation = "source-over";
-      ctx.fillStyle = `rgba(255,246,251,${trail})`;
+      ctx.fillStyle = `rgba(255,255,255,${trail})`;
       ctx.fillRect(0,0,W,H);
       ctx.restore();
     }
 
     ctx.save();
-    ctx.filter = blur > 0 ? `blur(${blur}px)` : "none";
+    ctx.filter = blur>0 ? `blur(${blur}px)` : "none";
 
     const slice = getSlice();
 
-    // soft outer shadow circle
+    // rim glow
     ctx.save();
-    ctx.translate(cx, cy);
+    ctx.translate(cx,cy);
     ctx.beginPath();
-    ctx.arc(0,0,radius*1.06,0,Math.PI*2);
-    const bgG = ctx.createRadialGradient(0,0,radius*0.5, 0,0,radius*1.08);
-    bgG.addColorStop(0, "rgba(255,255,255,.40)");
-    bgG.addColorStop(1, "rgba(31,41,55,.10)");
-    ctx.fillStyle = bgG;
-    ctx.fill();
-    ctx.restore();
-
-    // candy rim
-    ctx.save();
-    ctx.translate(cx, cy);
-    const rimGrad = ctx.createRadialGradient(0,0,radius*0.86, 0,0,radius*1.05);
-    rimGrad.addColorStop(0, "rgba(255,255,255,.85)");
-    rimGrad.addColorStop(.45, "rgba(255,255,255,.55)");
-    rimGrad.addColorStop(.9, "rgba(31,41,55,.10)");
-    rimGrad.addColorStop(1, "rgba(31,41,55,.12)");
-    ctx.beginPath();
-    ctx.arc(0,0,radius*1.02,0,Math.PI*2);
-    ctx.fillStyle = rimGrad;
+    ctx.arc(0,0,radius*1.05,0,Math.PI*2);
+    const rim = ctx.createRadialGradient(0,0,radius*0.72, 0,0,radius*1.06);
+    rim.addColorStop(0, "rgba(255,255,255,.92)");
+    rim.addColorStop(.65, "rgba(255,255,255,.55)");
+    rim.addColorStop(1, "rgba(17,24,39,.12)");
+    ctx.fillStyle = rim;
     ctx.fill();
     ctx.restore();
 
     // slices
     ctx.save();
-    ctx.translate(cx, cy);
+    ctx.translate(cx,cy);
     ctx.rotate(rotation);
 
     for(let i=0;i<items.length;i++){
@@ -946,10 +778,11 @@
       const end = start + slice;
 
       const base = paletteColor(i);
-      const g = ctx.createRadialGradient(0,0,innerR*0.12, 0,0, radius*0.98);
-      g.addColorStop(0, "rgba(255,255,255,.80)");
+
+      const g = ctx.createRadialGradient(0,0,innerR*0.10, 0,0,radius*0.98);
+      g.addColorStop(0, "rgba(255,255,255,.86)");
       g.addColorStop(0.35, base);
-      g.addColorStop(1, "rgba(31,41,55,.10)");
+      g.addColorStop(1, "rgba(255,255,255,.25)");
 
       ctx.beginPath();
       ctx.moveTo(0,0);
@@ -959,108 +792,51 @@
       ctx.fill();
 
       ctx.lineWidth = 3;
-      ctx.strokeStyle = "rgba(255,255,255,.55)";
+      ctx.strokeStyle = "rgba(255,255,255,.58)";
       ctx.stroke();
 
       const mid = start + slice/2;
       ctx.save();
       ctx.rotate(mid);
 
-      const maxTextWidth = radius*0.75;
-      const fontSize = fitText(items[i], maxTextWidth, 28);
-
+      const fontSize = fitText(items[i], radius*0.75, 28);
       ctx.textAlign = "right";
       ctx.textBaseline = "middle";
 
       ctx.font = `1000 ${fontSize}px system-ui, -apple-system, 'Noto Sans KR', sans-serif`;
       ctx.lineWidth = 6;
-      ctx.strokeStyle = "rgba(31,41,55,.22)";
+      ctx.strokeStyle = "rgba(31,41,55,.20)";
       ctx.strokeText(items[i], radius*0.86, 0);
 
-      ctx.fillStyle = "rgba(255,255,255,.96)";
+      ctx.fillStyle = "rgba(255,255,255,.98)";
       ctx.fillText(items[i], radius*0.86, 0);
 
       ctx.restore();
     }
 
-    // center: cat button
-    const coreGrad = ctx.createRadialGradient(0,0,10, 0,0,radius*0.28);
-    coreGrad.addColorStop(0, "rgba(255,255,255,.95)");
-    coreGrad.addColorStop(0.45, "rgba(255,255,255,.70)");
-    coreGrad.addColorStop(1, "rgba(31,41,55,.10)");
+    // center
+    const core = ctx.createRadialGradient(0,0,10, 0,0,radius*0.28);
+    core.addColorStop(0, "rgba(255,255,255,.96)");
+    core.addColorStop(0.6, "rgba(255,255,255,.70)");
+    core.addColorStop(1, "rgba(17,24,39,.10)");
 
     ctx.beginPath();
     ctx.arc(0,0,radius*0.22,0,Math.PI*2);
-    ctx.fillStyle = coreGrad;
+    ctx.fillStyle = core;
     ctx.fill();
-
-    // glossy cap
-    const capGrad = ctx.createRadialGradient(-10,-10,5, 0,0,radius*0.18);
-    capGrad.addColorStop(0, "rgba(255,255,255,.95)");
-    capGrad.addColorStop(0.4, "rgba(255,255,255,.35)");
-    capGrad.addColorStop(1, "rgba(255,255,255,.08)");
-
-    ctx.beginPath();
-    ctx.arc(0,0,radius*0.14,0,Math.PI*2);
-    ctx.fillStyle = capGrad;
-    ctx.fill();
-
-    // tiny cat face in center
-    ctx.save();
-    ctx.fillStyle = "rgba(31,41,55,.65)";
-    ctx.beginPath(); ctx.arc(-10,-2,2.6,0,Math.PI*2); ctx.fill();
-    ctx.beginPath(); ctx.arc(10,-2,2.6,0,Math.PI*2); ctx.fill();
-    ctx.restore();
-
-    ctx.save();
-    ctx.fillStyle = "rgba(255,119,168,.80)";
-    ctx.beginPath();
-    ctx.moveTo(0,6);
-    ctx.lineTo(-4,9);
-    ctx.lineTo(4,9);
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
-
-    // whiskers
-    ctx.save();
-    ctx.strokeStyle = "rgba(31,41,55,.30)";
-    ctx.lineWidth = 2;
-    ctx.lineCap = "round";
-    ctx.beginPath(); ctx.moveTo(-18,10); ctx.lineTo(-32,6); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(-18,14); ctx.lineTo(-32,14); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(18,10); ctx.lineTo(32,6); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(18,14); ctx.lineTo(32,14); ctx.stroke();
-    ctx.restore();
 
     ctx.fillStyle = "rgba(31,41,55,.55)";
     ctx.font = "1000 14px system-ui, -apple-system, 'Noto Sans KR', sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText("MEOW", 0, -18);
+    ctx.fillText("MEOW", 0, -4);
 
     ctx.restore(); // rotate group
-    ctx.restore(); // filter restore
-
-    // rim dots
-    ctx.save();
-    ctx.translate(cx, cy);
-    const dotCount = Math.max(44, items.length * 6);
-    for(let i=0;i<dotCount;i++){
-      const a = (i/dotCount) * Math.PI*2;
-      const r = radius*1.01;
-      const x = Math.cos(a)*r;
-      const y = Math.sin(a)*r;
-      ctx.beginPath();
-      ctx.arc(x,y,2.2,0,Math.PI*2);
-      ctx.fillStyle = (i%2===0) ? "rgba(255,255,255,.82)" : "rgba(255,119,168,.35)";
-      ctx.fill();
-    }
-    ctx.restore();
+    ctx.restore(); // filter group
   }
 
   // ==========================
-  // 4) Sound
+  // 3) Sound
   // ==========================
   let audioCtx = null;
   function ensureAudio(){
@@ -1076,7 +852,6 @@
     const g = audioCtx.createGain();
     o.type = "square";
     o.frequency.value = 900 + Math.random()*240;
-    g.gain.value = 0.05;
     o.connect(g); g.connect(audioCtx.destination);
     const now = audioCtx.currentTime;
     g.gain.setValueAtTime(0.06, now);
@@ -1105,7 +880,7 @@
   }
 
   // ==========================
-  // 5) Confetti
+  // 4) Confetti
   // ==========================
   function resizeConfettiCanvasToCSS(){
     const rect = confettiCanvas.getBoundingClientRect();
@@ -1117,7 +892,6 @@
   window.addEventListener("resize", resizeConfettiCanvasToCSS);
 
   let confettiRaf = null;
-
   function startConfetti(){
     if (!confettiToggle.checked) return;
     resizeConfettiCanvasToCSS();
@@ -1126,11 +900,10 @@
     const width = rect.width;
     const height = rect.height;
 
-    const confettiParticles = [];
-    const count = 160;
-
+    const particles = [];
+    const count = 150;
     for(let i=0;i<count;i++){
-      confettiParticles.push({
+      particles.push({
         x: width/2 + (Math.random()-0.5)*40,
         y: height*0.25 + (Math.random()-0.5)*30,
         vx: (Math.random()-0.5)*7,
@@ -1150,7 +923,7 @@
       const t = now - start;
       cctx.clearRect(0,0,width,height);
 
-      confettiParticles.forEach(p=>{
+      particles.forEach(p=>{
         p.life += 1;
         p.vy += p.g;
         p.x += p.vx;
@@ -1166,9 +939,8 @@
         cctx.restore();
       });
 
-      if (t < 2300){
-        confettiRaf = requestAnimationFrame(step);
-      } else {
+      if (t < 2200) confettiRaf = requestAnimationFrame(step);
+      else {
         cctx.clearRect(0,0,width,height);
         confettiRaf = null;
       }
@@ -1179,27 +951,21 @@
   }
 
   // ==========================
-  // 6) Modal
+  // 5) Modal
   // ==========================
   function openModal(winner){
     modalWinner.textContent = winner;
     modalOverlay.classList.add("show");
     setTimeout(()=>modalCloseBtn.focus(), 0);
   }
-  function closeModal(){
-    modalOverlay.classList.remove("show");
-  }
+  function closeModal(){ modalOverlay.classList.remove("show"); }
   modalCloseBtn.addEventListener("click", closeModal);
   modalCloseBtn2.addEventListener("click", closeModal);
-  modalOverlay.addEventListener("click", (e)=>{
-    if (e.target === modalOverlay) closeModal();
-  });
-  window.addEventListener("keydown", (e)=>{
-    if (e.key === "Escape") closeModal();
-  });
+  modalOverlay.addEventListener("click", (e)=>{ if (e.target === modalOverlay) closeModal(); });
+  window.addEventListener("keydown", (e)=>{ if (e.key === "Escape") closeModal(); });
 
   // ==========================
-  // 7) Spin + motion blur/trail
+  // 6) Spin (모션블러/잔상)
   // ==========================
   function easeOutCubic(t){ return 1 - Math.pow(1-t,3); }
 
@@ -1222,7 +988,7 @@
     const targetMidAngle = (winnerIndex * slice) + (slice/2);
     const desiredMod = pointerAngle - targetMidAngle;
 
-    const extraTurns = 18 + Math.floor(Math.random()*9); // 18~26바퀴
+    const extraTurns = 18 + Math.floor(Math.random()*9);
     const base = currentRotation - extraTurns * TAU;
     const k = -(((base - desiredMod) % TAU + TAU) % TAU);
     const targetRotation = base + k;
@@ -1240,8 +1006,8 @@
       const eased = easeOutCubic(t);
       currentRotation = startRotation + delta * eased;
 
-      const blur = 6 * (1 - t) + 1.0;
-      const trail = 0.14 + 0.10 * (1 - t);
+      const blur = 6*(1 - t) + 1.0;
+      const trail = 0.14 + 0.10*(1 - t);
       const clear = (t < 0.03);
       drawWheel(currentRotation, { trail, blur, clear: clear ? true : false });
 
@@ -1254,10 +1020,9 @@
         lastTickIndex = idx;
       }
 
-      if (t < 1){
-        requestAnimationFrame(frame);
-      } else {
-        drawWheel(currentRotation, { trail: 0, blur: 0, clear: true });
+      if (t < 1) requestAnimationFrame(frame);
+      else {
+        drawWheel(currentRotation, { trail:0, blur:0, clear:true });
 
         animating = false;
         spinBtn.disabled = false;
@@ -1272,17 +1037,16 @@
 
         playWinJingle();
         startConfetti();
-
         openModal(winner);
+
         updateUI();
       }
     }
-
     requestAnimationFrame(frame);
   }
 
   // ==========================
-  // 8) UI
+  // 7) 메뉴 관리
   // ==========================
   function updateUI(){
     selectMenu.innerHTML = "";
@@ -1302,7 +1066,6 @@
       const del = document.createElement("button");
       del.type = "button";
       del.textContent = "삭제";
-      del.title = "이 메뉴 삭제";
       del.addEventListener("click", ()=>removeAt(i));
 
       el.appendChild(del);
@@ -1310,7 +1073,7 @@
     });
 
     const p = Math.round((100/items.length)*10)/10;
-    probHint.textContent = `* 당첨 확률은 모두 동일 (각 ${p}%)`;
+    probHint.textContent = `동일 확률 (각 ${p}%)`;
 
     const tooSmall = items.length < 2;
     minWarn.style.display = tooSmall ? "block" : "none";
@@ -1324,15 +1087,13 @@
     if (animating) return;
     const name = (newMenuInput.value || "").trim();
     if (!name) return;
-
     const cleaned = name.replace(/\s+/g," ").slice(0,30);
     items.push(cleaned);
     if (items.length > 50) items = items.slice(0,50);
-
     newMenuInput.value = "";
     saveItems();
     updateUI();
-    drawWheel(currentRotation, { trail: 0, blur: 0, clear: true });
+    drawWheel(currentRotation, { trail:0, blur:0, clear:true });
   }
 
   function removeAt(index){
@@ -1341,7 +1102,7 @@
     items.splice(index,1);
     saveItems();
     updateUI();
-    drawWheel(currentRotation, { trail: 0, blur: 0, clear: true });
+    drawWheel(currentRotation, { trail:0, blur:0, clear:true });
   }
 
   function removeSelected(){
@@ -1357,7 +1118,7 @@
     }
     saveItems();
     updateUI();
-    drawWheel(currentRotation, { trail: 0, blur: 0, clear: true });
+    drawWheel(currentRotation, { trail:0, blur:0, clear:true });
   }
 
   function resetItems(){
@@ -1366,11 +1127,11 @@
     saveItems();
     winnerText.textContent = "아직 추첨 전";
     updateUI();
-    drawWheel(currentRotation, { trail: 0, blur: 0, clear: true });
+    drawWheel(currentRotation, { trail:0, blur:0, clear:true });
   }
 
   // ==========================
-  // 9) Events
+  // 8) 이벤트
   // ==========================
   spinBtn.addEventListener("click", spin);
   mobileSpinBtn.addEventListener("click", spin);
@@ -1382,12 +1143,13 @@
 
   addBtn.addEventListener("click", addMenu);
   newMenuInput.addEventListener("keydown", (e)=>{ if (e.key === "Enter") addMenu(); });
+
   removeSelectedBtn.addEventListener("click", removeSelected);
 
   mobilePanelBtn.addEventListener("click", ()=>{
     const isOpen = menuPanel.hasAttribute("open");
     if (isOpen) menuPanel.removeAttribute("open");
-    else menuPanel.setAttribute("open", "");
+    else menuPanel.setAttribute("open","");
     menuPanel.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
@@ -1397,18 +1159,11 @@
   });
 
   // ==========================
-  // 10) Init
+  // 9) 초기화
   // ==========================
   resizeConfettiCanvasToCSS();
-
-  if (window.matchMedia("(max-width: 820px)").matches){
-    menuPanel.removeAttribute("open");
-  } else {
-    menuPanel.setAttribute("open","");
-  }
-
   updateUI();
-  drawWheel(currentRotation, { trail: 0, blur: 0, clear: true });
+  drawWheel(currentRotation, { trail:0, blur:0, clear:true });
 </script>
 </body>
 </html>
